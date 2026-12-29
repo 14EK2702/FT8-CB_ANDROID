@@ -511,6 +511,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_margin="2dp"
+                        android:visibility="gone"
                         android:background="@drawable/editor_layout_style"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.333"
@@ -675,6 +676,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_margin="2dp"
+                        android:visibility="gone"
                         android:background="@drawable/editor_layout_style"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.333"
@@ -1585,12 +1587,13 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/alarmSwitchLayout"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+
+                        android:visibility="gone"
                         android:background="@drawable/editor_layout_style"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -1608,16 +1611,14 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
-
                         <Switch
                             android:id="@+id/swrAlarmSwitch"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-
                             android:layout_marginStart="8dp"
                             android:layout_marginTop="4dp"
                             android:layout_marginBottom="4dp"
-                            android:checked="true"
+                            android:checked="false"
                             android:text="@string/swr_switch_on"
                             android:textColor="@color/text_view_color"
                             android:textSize="14sp"
@@ -1635,15 +1636,13 @@
                             android:id="@+id/alcAlarmSwitch"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-
                             android:layout_marginStart="32dp"
-                            android:checked="true"
+                            android:checked="false"
                             android:text="@string/alc_switch_on"
                             android:textColor="@color/text_view_color"
                             android:textSize="14sp"
                             android:thumbTint="?attr/colorPrimary"
                             android:thumbTintMode="multiply"
-
                             android:trackTint="@color/button_start_color"
                             app:layout_constraintBottom_toBottomOf="@+id/swrAlarmSwitch"
                             app:layout_constraintEnd_toStartOf="@+id/alarmSwitchHelpButton"
@@ -1651,7 +1650,6 @@
                             app:layout_constraintStart_toEndOf="@+id/swrAlarmSwitch"
                             app:layout_constraintTop_toTopOf="@+id/swrAlarmSwitch"
                             tools:ignore="TouchTargetSizeCheck,UseSwitchCompatOrMaterialXml" />
-
 
                         <ImageButton
                             android:id="@+id/alarmSwitchHelpButton"
@@ -1665,11 +1663,39 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:srcCompat="@drawable/ic_baseline_info_32"
                             tools:ignore="TouchTargetSizeCheck,DuplicateSpeakableTextCheck" />
-
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/pskReporterLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/editor_layout_style"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/alarmSwitchLayout">
 
-
+                        <Switch
+                            android:id="@+id/pskReporterSwitch"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_marginBottom="4dp"
+                            android:checked="false"
+                            android:text="PSK Reporter (Spot 27 MHz)"
+                            android:textColor="@color/text_view_color"
+                            android:textSize="14sp"
+                            android:thumbTint="?attr/colorPrimary"
+                            android:thumbTintMode="multiply"
+                            android:trackTint="@color/button_start_color"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="TouchTargetSizeCheck,UseSwitchCompatOrMaterialXml" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/launchSupervisionLayout"
@@ -1679,9 +1705,11 @@
                         android:background="@drawable/editor_layout_style"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/alarmSwitchLayout">
+                        app:layout_constraintTop_toBottomOf="@+id/pskReporterLayout">
 
-                        <TextView
+
+
+                    <TextView
                             android:id="@+id/launchSupervisionText"
                             android:layout_width="90dp"
                             android:layout_height="wrap_content"
@@ -2099,6 +2127,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
+            android:visibility="gone"
             android:text="@string/FAQ"
             app:layout_constraintBottom_toBottomOf="@+id/aboutButton"
             app:layout_constraintEnd_toEndOf="parent"

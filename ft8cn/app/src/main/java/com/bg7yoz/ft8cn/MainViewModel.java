@@ -543,6 +543,9 @@ public class MainViewModel extends ViewModel {
         GeneralVariables.deleteArrayListMore(GeneralVariables.transmitMessages);//删除多余的消息
         //mutableTransmitMessages.postValue(GeneralVariables.transmitMessages);
         mutableTransmitMessagesCount.postValue(count);
+
+        // Envoyer les stations décodées vers PSK Reporter si activé
+        com.bg7yoz.ft8cn.connector.PskReporter.addDecodedMessages(messages);
     }
 
     /**
@@ -600,9 +603,11 @@ public class MainViewModel extends ViewModel {
      * @param callsign 呼号
      */
     public void addFollowCallsign(String callsign) {
-        if (!GeneralVariables.followCallsign.contains(callsign)) {
-            GeneralVariables.followCallsign.add(callsign);
-            databaseOpr.addFollowCallsign(callsign);
+        if (callsign == null || callsign.trim().isEmpty()) return;
+        String cleanCall = callsign.replace("<", "").replace(">", "").trim().toUpperCase();
+        if (!GeneralVariables.followCallsign.contains(cleanCall)) {
+            GeneralVariables.followCallsign.add(cleanCall);
+            databaseOpr.addFollowCallsign(cleanCall);
         }
     }
 

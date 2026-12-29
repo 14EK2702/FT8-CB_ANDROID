@@ -82,6 +82,7 @@ public class GenerateFT8 {
     }
 
     private static boolean checkIsReport(String extraInfo) {
+        if (extraInfo == null) return false;
         if (extraInfo.equals("73") || extraInfo.equals("RRR")
                 || extraInfo.equals("RR73") || extraInfo.equals("")) {
             return false;
@@ -94,12 +95,12 @@ public class GenerateFT8 {
     }
 
     public static byte[] generateA91(Ft8Message msg, boolean hasModifier) {
-        if (msg.callsignFrom.length() < 3) {
+        if (msg.callsignFrom == null || msg.callsignFrom.length() < 3) {
             ToastMessage.show(GeneralVariables.getStringFromResource(R.string.callsign_error));
             return null;
         }
         byte[] packed = new byte[FTX_LDPC_K_BYTES];
-        msg.callsignTo = msg.callsignTo.replace("<", "").replace(">", "");
+        msg.callsignTo = msg.callsignTo != null ? msg.callsignTo.replace("<", "").replace(">", "") : "";
         msg.callsignFrom = msg.callsignFrom.replace("<", "").replace(">", "");
 
         if (msg.callsignFrom.length() > 0) {
@@ -124,7 +125,6 @@ public class GenerateFT8 {
                 msg.i3 = 0;
                 msg.n3 = 0;
                 String rpt = msg.extraInfo.trim().toUpperCase();
-                // Normaliser le rapport sur 2 chiffres avec signe (+00, +05, -05, R+05, R-05)
                 try {
                     boolean hasR = rpt.startsWith("R");
                     int val = Integer.parseInt(hasR ? rpt.substring(1) : rpt);
@@ -148,7 +148,6 @@ public class GenerateFT8 {
             }
         }
 
-
         if (msg.i3 == 1 || msg.i3 == 2) {
             packed = FT8Package.generatePack77_i1(msg);
         } else if (msg.i3 == 4) {
@@ -165,6 +164,9 @@ public class GenerateFT8 {
     }
 
     public static float[] generateFt8ByA91(byte[] a91, float frequency, int sample_rate) {
+        if (a91 == null) {
+            return null;
+        }
         byte[] tones = new byte[num_tones];
         ft8_encode(a91, tones);
 
@@ -188,3 +190,4 @@ public class GenerateFT8 {
                                           float symbol_bt, float symbol_period,
                                           int signal_rate, float[] signal, int offset);
 }
+

@@ -2223,7 +2223,9 @@ public class DatabaseOpr extends SQLiteOpenHelper {
                 if (name.equalsIgnoreCase("alcSwitch")) {
                     GeneralVariables.alc_switch_on = result.equals("1");
                 }
-
+                if (name.equalsIgnoreCase("enablePskReporter")) {
+                    GeneralVariables.enablePskReporter = result.equals("1");
+                }
             }
 
             cursor.close();

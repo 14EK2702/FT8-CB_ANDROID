@@ -563,6 +563,20 @@ public class ConfigFragment extends Fragment {
                 setAlcAlarmSwitchText();
             }
         });
+        // Activer / Désactiver PSK Reporter (27 MHz)
+        binding.pskReporterSwitch.setOnCheckedChangeListener(null);
+        binding.pskReporterSwitch.setChecked(GeneralVariables.enablePskReporter);
+        binding.pskReporterSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                GeneralVariables.enablePskReporter = binding.pskReporterSwitch.isChecked();
+                if (binding.pskReporterSwitch.isChecked()) {
+                    mainViewModel.databaseOpr.writeConfig("enablePskReporter", "1", null);
+                } else {
+                    mainViewModel.databaseOpr.writeConfig("enablePskReporter", "0", null);
+                }
+            }
+        });
 
 
 
