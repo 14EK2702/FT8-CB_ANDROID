@@ -998,6 +998,7 @@
                         android:id="@+id/messageModeLayout"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:visibility="gone"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/editor_layout_style"
                         app:layout_constraintEnd_toEndOf="parent"

@@ -144,7 +144,7 @@ public class GeneralVariables {
     public static String toModifier = "";
     private static float baseFrequency = 1000;
 
-    public static boolean simpleCallItemMode = false;
+    public static boolean simpleCallItemMode = true;
 
     public static boolean swr_switch_on = false;
     public static boolean alc_switch_on = false;

@@ -147,7 +147,9 @@ public class Ft8Message {
                 String cleanText = extraInfo.trim().toUpperCase();
                 String[] parts = cleanText.split("\\s+");
                 if (parts.length == 2 && (parts[1].matches("^R?[+-][0-9]{1,2}$")
-                        || parts[1].equals("RR73") || parts[1].equals("RRR") || parts[1].equals("73"))) {
+                        || parts[1].matches("^[A-R]{2}[0-9]{2}$")
+                        || parts[1].equals("RR73") || parts[1].equals("RRR") || parts[1].equals("73")))
+                {
                     callsignTo = parts[0];
                     extraInfo = parts[1];
                     if (GeneralVariables.checkIsMyCallsign(callsignTo)) {

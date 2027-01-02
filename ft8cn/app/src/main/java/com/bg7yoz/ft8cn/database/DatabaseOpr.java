@@ -2118,7 +2118,7 @@ public class DatabaseOpr extends SQLiteOpenHelper {
                 }
 
                 if (name.equalsIgnoreCase("msgMode")) {
-                    GeneralVariables.simpleCallItemMode = result.equals("1") ;
+                    GeneralVariables.simpleCallItemMode = result.equals("0") ;
                 }
 
                 if (name.equalsIgnoreCase("ctrMode")) {

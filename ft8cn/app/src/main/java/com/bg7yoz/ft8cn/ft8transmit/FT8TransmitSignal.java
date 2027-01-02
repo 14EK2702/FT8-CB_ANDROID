@@ -174,9 +174,6 @@ public class FT8TransmitSignal {
             if (this.functionOrder == 6) {
                 this.functionOrder = 1;
             }
-            if (GenerateFT8.isCbCallsign(GeneralVariables.myCallsign) && this.functionOrder == 2) {
-                this.functionOrder = 1;
-            }
         } else {
             this.functionOrder = functionOrder;
         }
@@ -199,48 +196,67 @@ public class FT8TransmitSignal {
         databaseOpr.writeConfig("freq", String.format("%.0f", freq), null);
     }
 
+
     public Ft8Message getFunctionCommand(int order) {
-        int i3 = GenerateFT8.checkI3ByCallsign(GeneralVariables.myCallsign);
-        if (toCallsign != null && toCallsign.callsign != null
-                && GenerateFT8.isCbCallsign(toCallsign.callsign)) {
-            i3 = GenerateFT8.checkI3ByCallsign(toCallsign.callsign);
+            int i3 = GenerateFT8.checkI3ByCallsign(GeneralVariables.myCallsign);
+            if (toCallsign != null && toCallsign.callsign != null
+                    && GenerateFT8.isCbCallsign(toCallsign.callsign)) {
+                i3 = GenerateFT8.checkI3ByCallsign(toCallsign.callsign);
+            }
+            String target = toCallsign != null ? toCallsign.callsign.replace("<", "").replace(">", "").trim() : "CQ";
+            String snrStr = toCallsign != null ? toCallsign.getSnr() : "+00";
+            boolean hasCb = GenerateFT8.isCbCallsign(GeneralVariables.myCallsign)
+                    || GenerateFT8.isCbCallsign(target);
+
+            switch (order) {
+                case 1:
+                    resetTargetReport();
+                    if (hasCb && !target.equals("CQ")) {
+                        String txt = (target + " " + GeneralVariables.getMyMaidenhead4Grid()).trim();
+                        return new Ft8Message(0, 0, target, GeneralVariables.myCallsign,
+                                txt.length() > 13 ? txt.substring(0, 13) : txt);
+                    }
+                    return new Ft8Message(i3, 0, target, GeneralVariables.myCallsign,
+                            GeneralVariables.getMyMaidenhead4Grid());
+                case 2:
+                    if (toCallsign != null) sentTargetReport = toCallsign.snr;
+                    if (hasCb) {
+                        String txt = (target + " " + snrStr).trim();
+                        return new Ft8Message(0, 0, target, GeneralVariables.myCallsign,
+                                txt.length() > 13 ? txt.substring(0, 13) : txt);
+                    }
+                    return new Ft8Message(i3, 0, target,
+                            GeneralVariables.myCallsign, snrStr);
+                case 3:
+                    if (toCallsign != null) sentTargetReport = toCallsign.snr;
+                    if (hasCb) {
+                        String txt = (target + " R" + snrStr).trim();
+                        return new Ft8Message(0, 0, target, GeneralVariables.myCallsign,
+                                txt.length() > 13 ? txt.substring(0, 13) : txt);
+                    }
+                    return new Ft8Message(i3, 0, target,
+                            GeneralVariables.myCallsign, "R" + snrStr);
+                case 4:
+                    return new Ft8Message(i3, 0, target,
+                            GeneralVariables.myCallsign, "RR73");
+                case 5:
+                    return new Ft8Message(i3, 0, target,
+                            GeneralVariables.myCallsign, "73");
+                case 6:
+                    resetTargetReport();
+                    Ft8Message msg = new Ft8Message(
+                            GenerateFT8.checkI3ByCallsign(GeneralVariables.myCallsign), 0, "CQ", GeneralVariables.myCallsign,
+                            GeneralVariables.getMyMaidenhead4Grid());
+                    msg.modifier = GeneralVariables.toModifier;
+                    return msg;
+            }
+
+            return new Ft8Message("CQ", GeneralVariables.myCallsign,
+                    GeneralVariables.getMyMaidenhead4Grid());
         }
-        String target = toCallsign != null ? toCallsign.callsign : "CQ";
-        String snrStr = toCallsign != null ? toCallsign.getSnr() : "+00";
 
-        switch (order) {
-            case 1:
-                resetTargetReport();
-                return new Ft8Message(i3, 0, target, GeneralVariables.myCallsign,
-                        GeneralVariables.getMyMaidenhead4Grid());
-            case 2:
-                if (toCallsign != null) sentTargetReport = toCallsign.snr;
-                return new Ft8Message(i3, 0, target,
-                        GeneralVariables.myCallsign, snrStr);
-            case 3:
-                if (toCallsign != null) sentTargetReport = toCallsign.snr;
-                return new Ft8Message(i3, 0, target,
-                        GeneralVariables.myCallsign, "R" + snrStr);
-            case 4:
-                return new Ft8Message(i3, 0, target,
-                        GeneralVariables.myCallsign, "RR73");
-            case 5:
-                return new Ft8Message(i3, 0, target,
-                        GeneralVariables.myCallsign, "73");
-            case 6:
-                resetTargetReport();
-                Ft8Message msg = new Ft8Message(
-                        GenerateFT8.checkI3ByCallsign(GeneralVariables.myCallsign), 0, "CQ", GeneralVariables.myCallsign,
-                        GeneralVariables.getMyMaidenhead4Grid());
-                msg.modifier = GeneralVariables.toModifier;
-                return msg;
-        }
 
-        return new Ft8Message("CQ", GeneralVariables.myCallsign,
-                GeneralVariables.getMyMaidenhead4Grid());
-    }
-
-    public void generateFun() {
+        public void generateFun() {
         GeneralVariables.noReplyCount = 0;
         functionList.clear();
         for (int i = 1; i <= 6; i++) {

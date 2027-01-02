@@ -20,8 +20,8 @@ android {
         applicationId "com.ft8cb.android"
         minSdk 23
         targetSdk 33
-        versionCode 1
-        versionName '2.0-CB'
+        versionCode 21
+        versionName '2.1'
 
         dataBinding {
             enabled true

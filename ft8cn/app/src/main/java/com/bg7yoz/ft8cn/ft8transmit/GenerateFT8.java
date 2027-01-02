@@ -64,9 +64,10 @@ public class GenerateFT8 {
     public static boolean isCbCallsign(String callsign) {
         if (callsign == null) return false;
         String clean = callsign.replace("<", "").replace(">", "").trim().toUpperCase();
-        return clean.matches("^[0-9]{1,3}[A-Z]{1,2}[0-9]{1,4}$")
-                || clean.matches("^[0-9]{1,3}[A-Z]{1,2}/[A-Z]{2}$");
+        return clean.matches("^[0-9]{1,3}[A-Z]{1,4}[0-9]{1,4}(/[A-Z0-9]{1,3})?$");
     }
+
+
 
     public static boolean checkIsStandardCallsign(String callsign) {
         if (callsign == null || isCbCallsign(callsign)) {
@@ -121,21 +122,27 @@ public class GenerateFT8 {
         }
 
         if (msg.i3 != 0) {
-            if (isCbCallsign(msg.callsignFrom) && checkIsReport(msg.extraInfo) && !msg.checkIsCQ()) {
+            boolean hasCb = isCbCallsign(msg.callsignFrom) || isCbCallsign(msg.callsignTo);
+            boolean isGrid = msg.extraInfo != null && msg.extraInfo.trim().toUpperCase().matches("^[A-R]{2}[0-9]{2}$");
+
+            if (hasCb && !msg.checkIsCQ() && (checkIsReport(msg.extraInfo) || isGrid)) {
                 msg.i3 = 0;
                 msg.n3 = 0;
-                String rpt = msg.extraInfo.trim().toUpperCase();
-                try {
-                    boolean hasR = rpt.startsWith("R");
-                    int val = Integer.parseInt(hasR ? rpt.substring(1) : rpt);
-                    rpt = (hasR ? "R" : "") + (val >= 0 ? String.format("+%02d", val) : String.format("-%02d", Math.abs(val)));
-                } catch (Exception ignored) {
+                String info = msg.extraInfo != null ? msg.extraInfo.trim().toUpperCase() : "";
+                if (checkIsReport(info)) {
+                    try {
+                        boolean hasR = info.startsWith("R");
+                        int val = Integer.parseInt(hasR ? info.substring(1) : info);
+                        info = (hasR ? "R" : "") + (val >= 0 ? String.format("+%02d", val) : String.format("-%02d", Math.abs(val)));
+                    } catch (Exception ignored) {
+                    }
                 }
-                String cbReportText = (msg.callsignTo + " " + rpt).trim().toUpperCase();
-                if (cbReportText.length() > 13) {
-                    cbReportText = cbReportText.substring(0, 13);
+                String cbFreeText = (msg.callsignTo + " " + info).trim().toUpperCase();
+                if (cbFreeText.length() > 13) {
+                    cbFreeText = cbFreeText.substring(0, 13);
                 }
-                packFreeTextTo77(cbReportText, packed);
+                msg.extraInfo = cbFreeText;
+                packFreeTextTo77(cbFreeText, packed);
                 return packed;
             } else if (!checkIsStandardCallsign(msg.callsignFrom)
                     && (!checkIsReport(msg.extraInfo) || msg.checkIsCQ())) {
@@ -147,6 +154,8 @@ public class GenerateFT8 {
                 msg.i3 = 1;
             }
         }
+
+
 
         if (msg.i3 == 1 || msg.i3 == 2) {
             packed = FT8Package.generatePack77_i1(msg);
